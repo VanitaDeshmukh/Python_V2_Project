@@ -1,0 +1,1 @@
+SELECT * FROM senior_hygiene_caretaker.caregiver_payments;
