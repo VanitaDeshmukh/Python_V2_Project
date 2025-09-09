@@ -85,13 +85,13 @@ def add_custom_css():
     """, unsafe_allow_html=True)
 
 
-    # def validate_user(self, username, password, role):
-    #     user = self.get_user_by_username(username)
-    #     if user and user["role"].lower() == role.lower():
-    #         stored_hash = user.get("password")
-    #         if verify_password(password, stored_hash):
-    #             return user
-    #     return None
+    def validate_user(self, username, password, role):
+        user = self.get_user_by_username(username)
+        if user and user["role"].lower() == role.lower():
+            stored_hash = user.get("password")
+            if verify_password(password, stored_hash):
+                return user
+        return None
 
 def centered_header(func):
     """Decorator to center the header text."""

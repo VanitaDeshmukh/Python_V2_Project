@@ -7,41 +7,120 @@ from utils.database import db
 
 # Custom CSS Styling
 def add_custom_css():
+    """Inject custom styling to match the login page UI."""
     st.markdown("""
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary-color: #1A2A6C;
+            --bg-color: #F5F5DC;
+            --text-color: #333;
+            --shadow: 0 4px 24px rgba(26,42,108,0.09);
+        }
         .stApp {
             background: #A7C7E7;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #1B2330;
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-color);
+            padding: 0.8rem;
         }
-        h2 {
-            color: #2C7BE5;
-            border-bottom: 2px solid #2C7BE5;
-            padding-bottom: 0.3rem;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
+        h1, h2, h3, h4 {
+            font-family: 'Merriweather', serif;
+            color: var(--primary-color);
             font-weight: 700;
-            letter-spacing: 1.2px;
+            margin: 0.25rem 0;
         }
-        /* Style for Streamlit selectbox/multiselect skill selection bars */
+        .stTextInput, .stSelectbox, .stButton, .stMarkdown {
+            margin-bottom: 0.3rem !important;
+        }
+        textarea, input[type="text"], input[type="password"], input[type="date"], input[type="time"] {
+            border-radius: 8px !important;
+            border: 1.5px solid var(--primary-color) !important;
+            padding: 6px 10px !important;
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
         div[data-baseweb="select"] > div {
-            background-color: #1A2A6C;    /* Dark blue background */
-            border: 1px solid #FFFFFF;    /* White border */
-            border-radius: 8px;
-            color: white !important;      /* White text inside */
+            background-color: var(--primary-color) !important;
+            border: 2px solid white !important;
+            border-radius: 10px;
+            color: white !important;
+            font-weight: 600;
         }
         div[data-baseweb="select"] span {
-            color: white !important;      /* Make selected text white */
+            color: white !important;
         }
         ul[role="listbox"] li {
-            background-color: #1A2A6C !important;
+            background-color: var(--primary-color) !important;
             color: white !important;
+            font-weight: 500;
         }
         ul[role="listbox"] li:hover {
             background-color: #284a8a !important;
-            color: #ffffff !important;
+            color: white !important;
         }
+        div.stButton > button {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 0.95rem;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s ease;
+        }
+        div.stButton > button:hover {
+            background-color: #284a8a;
+            cursor: pointer;
+        }
+        .chat-bubble-left {
+            background-color: #F1F0F0;
+            border-radius: 15px 15px 15px 2px;
+            padding: 10px 15px;
+            max-width: 70%;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .chat-bubble-right {
+            background-color: #d0f0c0;
+            border-radius: 15px 15px 2px 15px;
+            padding: 10px 15px;
+            max-width: 70%;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            margin-left: auto;
+        }
+        .chat-sender {
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--primary-color);
+            margin-bottom: 3px;
+        }
+        .chat-timestamp {
+            font-size: 0.7rem;
+            color: #888;
+            margin-bottom: 6px;
+        }
+        /* Footer buttons: Back to Home & Logout */
+        div.stButton > button[aria-label="🏠 Back to Home"],
+        div.stButton > button[aria-label="🔓 Logout"] {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            font-weight: 700;
+            border-radius: 8px;
+            padding: 10px 24px;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            border: none;
+            width: auto !important;
+            min-width: 140px;
+        }
+        div.stButton > button[aria-label="🏠 Back to Home"]:hover,
+        div.stButton > button[aria-label="🔓 Logout"]:hover {
+            background-color: #284a8a !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+        }
+                
+                
     </style>
     """, unsafe_allow_html=True)
 
@@ -253,6 +332,25 @@ def main():
         section_chat(db, caretaker_username)
     elif menu_choice == "Payment Calculator":
         section_payment_calculator(db, caretaker_username)
+
+    st.markdown("---")
+    col1,_, col2 = st.columns([2,4, 1])
+
+    with col1:
+        st.markdown("<div style='width: fit-content;'>", unsafe_allow_html=True)
+        if st.button("🏠 Back to Home"):
+            st.switch_page("home.py")
+        st.markdown("</div>", unsafe_allow_html=True)
+
+    with col2:
+        st.markdown("<div style='display:flex; justify-content:flex-end; width:100%'>", unsafe_allow_html=True)
+        if st.button("🔓 Logout"):
+            for key in ("user", "logged_in", "preferred_role"):
+                if key in st.session_state:
+                    del st.session_state[key]
+            st.switch_page("home.py")
+        st.markdown("</div>", unsafe_allow_html=True)
+
 
 if __name__ == "__main__":
     main()

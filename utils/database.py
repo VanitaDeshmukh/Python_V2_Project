@@ -57,6 +57,7 @@ class DatabaseManager:
 
     def validate_user(self, username, password, role):
         user = self.get_user_by_username(username)
+        stored_hash = None
         if user and user.get("role", "").lower() == role.lower():
             stored_hash = user.get("password")
         if stored_hash is not None and verify_password(password, stored_hash):
